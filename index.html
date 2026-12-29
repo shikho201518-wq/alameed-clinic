@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستوصف العميد الطبي | رعاية طبية متكاملة بأعلى المعايير</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B3948',      // Navy/Teal داكن للثقة
+                            primary: '#0F4C5C',   // Deep Teal
+                            accent: '#00A896',    // Medical Cyan/Teal
+                            accentHover: '#028090',
+                            soft: '#F4F9F9',      // خلفية هادئة
+                            gold: '#F59E0B',      // تقييمات
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 76, 92, 0.08)',
+                        'card': '0 4px 20px -2px rgba(11, 57, 72, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #ffffff;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        /* تأثير الزجاج للبطاقات العائمة */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        /* انيميشن ناعم للظهور */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* تنسيق مخصص لزر الأكورديون */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-in-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- 1. شريط التنقل الثابت (Sticky Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold text-brand-dark leading-tight">العميد الطبي</span>
+                        <span class="block text-xs font-medium text-brand-accent">رعاية طبية متكاملة</span>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#home" class="hover:text-brand-accent transition-colors">الرئيسية</a>
+                    <a href="#about" class="hover:text-brand-accent transition-colors">عن المستوصف</a>
+                    <a href="#departments" class="hover:text-brand-accent transition-colors">الأقسام الطبية</a>
+                    <a href="#doctors" class="hover:text-brand-accent transition-colors">الأطباء</a>
+                    <a href="#testimonials" class="hover:text-brand-accent transition-colors">آراء المرضى</a>
+                    <a href="#contact" class="hover:text-brand-accent transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراء -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:920001234" class="flex items-center gap-2 text-brand-dark bg-brand-soft px-3.5 py-2 rounded-xl border border-teal-100 hover:bg-teal-50 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <span class="text-sm font-bold dir-ltr">920001234</span>
+                    </a>
+                    <button onclick="openBookingModal()" class="bg-brand-primary hover:bg-brand-dark text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        احجز موعدك الآن
+                    </button>
+                </div>
+
+                <!-- زر القائمة للموبايل -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-700 font-semibold hover:bg-brand-soft hover:text-brand-primary">الرئيسية</a>
+            <a href="#about" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-700 font-semibold hover:bg-brand-soft hover:text-brand-primary">عن المستوصف</a>
+            <a href="#departments" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-700 font-semibold hover:bg-brand-soft hover:text-brand-primary">الأقسام الطبية</a>
+            <a href="#doctors" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-700 font-semibold hover:bg-brand-soft hover:text-brand-primary">الأطباء</a>
+            <a href="#testimonials" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-700 font-semibold hover:bg-brand-soft hover:text-brand-primary">آراء المرضى</a>
+            <a href="#contact" class="mobile-link block py-2.5 px-3 rounded-lg text-slate-700 font-semibold hover:bg-brand-soft hover:text-brand-primary">تواصل معنا</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
+                <a href="tel:920001234" class="text-center py-2.5 rounded-xl bg-brand-soft text-brand-primary font-bold">طوارئ 24/7: 920001234</a>
+                <button onclick="openBookingModal()" class="w-full py-3 rounded-xl bg-brand-accent text-white font-bold shadow-md">احجز موعدك الآن</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative bg-gradient-to-b from-brand-soft to-white pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <!-- أشكال زخرفية خلفية -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-teal-100/40 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-cyan-100/30 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- المحتوى النصي -->
+                <div class="lg:col-span-7 text-center lg:text-right fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-teal-100 shadow-sm text-brand-primary text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
+                        معتمد من وزارة الصحة السعودية • رعاية على مدار الساعة
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark leading-[1.35] mb-6">
+                        رعاية طبية متكاملة.. <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-primary to-brand-accent">لصحتك وعائلتك بأعلى المعايير</span>
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        في مستوصف العميد الطبي، نجمع بين الخبرة الطبية المتميزة وأحدث التقنيات التشخيصية في بيئة مريحة وآمنة، لنمنحك رعاية صحية سريعة ودقيقة لكافة أفراد الأسرة.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base shadow-lg shadow-teal-500/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            احجز موعدك الآن
+                        </button>
+                        <a href="#departments" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-slate-50 text-brand-dark font-bold text-base border border-slate-200 shadow-sm transition-all flex items-center justify-center gap-2">
+                            تصفح الأقسام الطبية
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- مؤشرات الثقة (Trust Metrics) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-slate-200/70">
+                        <div class="text-center lg:text-right">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-primary">+15</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">سنة خبرة طبية</div>
+                        </div>
+                        <div class="text-center lg:text-right">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-primary">+20</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">طبيب واستشاري</div>
+                        </div>
+                        <div class="text-center lg:text-right">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-primary">+50K</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">مراجع سنوياً</div>
+                        </div>
+                        <div class="text-center lg:text-right">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-brand-accent">24/7</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">رعاية طوارئ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التكوين البصري (بطاقة حجز تفاعلية مصممة بعناية) -->
+                <div class="lg:col-span-5 relative mt-8 lg:mt-0">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- خلفية دائرية -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-primary to-brand-accent rounded-[2rem] rotate-3 opacity-10"></div>
+                        
+                        <!-- البطاقة الرئيسية -->
+                        <div class="relative bg-white rounded-[2rem] p-6 sm:p-8 shadow-soft border border-slate-100">
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-brand-soft flex items-center justify-center text-brand-accent">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-brand-dark">العيادات الاستشارية</h3>
+                                        <p class="text-xs text-slate-500">حجز فوري وتأكيد سريع</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                    متاح اليوم
+                                </span>
+                            </div>
+
+                            <!-- معاينة مواعيد سريعة -->
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-brand-soft transition-colors cursor-pointer" onclick="bookDepartment('طب الأسرة والباطنية')">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-teal-100 text-brand-primary flex items-center justify-center font-bold text-sm">ب</div>
+                                        <div>
+                                            <p class="text-sm font-bold text-brand-dark">عيادة الباطنية والأسرة</p>
+                                            <p class="text-xs text-slate-500">د. عبدالله الشمري</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-accent">احجز ←</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-brand-soft transition-colors cursor-pointer" onclick="bookDepartment('طب وجراحة الأسنان')">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-cyan-100 text-brand-accentHover flex items-center justify-center font-bold text-sm">أ</div>
+                                        <div>
+                                            <p class="text-sm font-bold text-brand-dark">طب وجراحة الأسنان</p>
+                                            <p class="text-xs text-slate-500">د. سارة العتيبي</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-accent">احجز ←</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-brand-soft transition-colors cursor-pointer" onclick="bookDepartment('طب الأطفال وحديثي الولادة')">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">ط</div>
+                                        <div>
+                                            <p class="text-sm font-bold text-brand-dark">طب الأطفال وحديثي الولادة</p>
+                                            <p class="text-xs text-slate-500">د. فهد الحربي</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-brand-accent">احجز ←</span>
+                                </div>
+                            </div>
+
+                            <!-- تقييم المرضى الصغير -->
+                            <div class="bg-brand-dark rounded-2xl p-4 text-white flex items-center justify-between">
+                                <div>
+                                    <div class="flex items-center gap-1 text-brand-gold text-sm mb-1">
+                                        ★★★★★
+                                    </div>
+                                    <p class="text-xs text-slate-200">تقييم 4.9/5 من +2,400 مراجع</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-brand-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- شارة عائمة -->
+                        <div class="hidden sm:flex absolute -bottom-5 -right-6 glass-card p-3.5 rounded-2xl shadow-lg items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-brand-dark">قبول التأمين الطبي</p>
+                                <p class="text-[11px] text-slate-500">موافقة إلكترونية فورية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. لماذا تختار مستوصف العميد الطبي؟ (About / Features) -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-accent font-bold text-sm tracking-wide">لماذا مستوصف العميد؟</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2 mb-4">معايير عالمية في الرعاية الصحية</h2>
+                <p class="text-slate-600 text-sm sm:text-base">نحرص على تقديم تجربة علاجية مريحة وآمنة تبدأ من سهولة الحجز وحتى المتابعة الدقيقة بعد الزيارة.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- ميزة 1 -->
+                <div class="p-6 rounded-2xl bg-brand-soft/60 border border-slate-100 hover:bg-white hover:shadow-card transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-brand-accent mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">أحدث الأجهزة التشخيصية</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">مختبرات وأجهزة أشعة متطورة تضمن دقة النتائج وسرعة التشخيص في نفس اليوم.</p>
+                </div>
+
+                <!-- ميزة 2 -->
+                <div class="p-6 rounded-2xl bg-brand-soft/60 border border-slate-100 hover:bg-white hover:shadow-card transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-brand-accent mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">نخبة من الاستشاريين</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">كادر طبي مؤهل وذو خبرة واسعة في مختلف التخصصات الدقيقة لخدمتكم باحترافية.</p>
+                </div>
+
+                <!-- ميزة 3 -->
+                <div class="p-6 rounded-2xl bg-brand-soft/60 border border-slate-100 hover:bg-white hover:shadow-card transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-brand-accent mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">مواعيد دقيقة وسريعة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">نظام حجز إلكتروني ذكي يقلل وقت الانتظار ويوفر لك مرونة في اختيار الوقت المناسب.</p>
+                </div>
+
+                <!-- ميزة 4 -->
+                <div class="p-6 rounded-2xl bg-brand-soft/60 border border-slate-100 hover:bg-white hover:shadow-card transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-brand-accent mb-5 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">قبول معظم شركات التأمين</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">ربط مباشر مع كبرى شركات التأمين الطبي في المملكة لتسهيل الإجراءات والموافقات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. الأقسام الطبية والعيادات التخصصية -->
+    <section id="departments" class="py-20 bg-brand-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-brand-accent font-bold text-sm">خدماتنا الطبية</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2 mb-4">الأقسام الطبية والعيادات التخصصية</h2>
+                <p class="text-slate-600 text-sm sm:text-base">تغطية شاملة لكافة الاحتياجات الصحية تحت سقف واحد وبإشراف نخبة من الأطباء.</p>
+            </div>
+
+            <!-- أزرار التصفية التفاعلية (Tabs) -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="department-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-primary text-white shadow-sm transition-all">الكل</button>
+                <button data-filter="internal" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-brand-primary border border-slate-200 transition-all">الباطنية والأطفال</button>
+                <button data-filter="dental" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-brand-primary border border-slate-200 transition-all">الأسنان والتجميل</button>
+                <button data-filter="lab" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-brand-primary border border-slate-200 transition-all">المختبر والأشعة</button>
+                <button data-filter="emergency" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-brand-primary border border-slate-200 transition-all">الطوارئ</button>
+            </div>
+
+            <!-- شبكة الأقسام -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="departments-grid">
+                <!-- قسم 1 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="internal">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-brand-primary flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">طب الأسرة والباطنية</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">تشخيص وعلاج الأمراض المزمنة والسكري والضغط والفحوصات الدورية الشاملة.</p>
+                    </div>
+                    <button onclick="bookDepartment('طب الأسرة والباطنية')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-accent text-brand-primary hover:text-white font-bold text-sm transition-colors">حجز في القسم</button>
+                </div>
+
+                <!-- قسم 2 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="dental">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-50 text-brand-accentHover flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">طب وجراحة الأسنان</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">تنظيف، تبييض، زراعة وتقويم الأسنان وعلاج العصب بأحدث الأجهزة.</p>
+                    </div>
+                    <button onclick="bookDepartment('طب وجراحة الأسنان')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-accent text-brand-primary hover:text-white font-bold text-sm transition-colors">حجز في القسم</button>
+                </div>
+
+                <!-- قسم 3 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="internal">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">طب الأطفال وحديثي الولادة</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">متابعة النمو، التطعيمات المعتمدة، وعلاج أمراض الأطفال الموسمية والمزمنة.</p>
+                    </div>
+                    <button onclick="bookDepartment('طب الأطفال وحديثي الولادة')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-accent text-brand-primary hover:text-white font-bold text-sm transition-colors">حجز في القسم</button>
+                </div>
+
+                <!-- قسم 4 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="internal">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">النساء والولادة</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">متابعة الحمل، السونار رباعي الأبعاد، والفحوصات النسائية المتكاملة بخصوصية تامة.</p>
+                    </div>
+                    <button onclick="bookDepartment('النساء والولادة')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-accent text-brand-primary hover:text-white font-bold text-sm transition-colors">حجز في القسم</button>
+                </div>
+
+                <!-- قسم 5 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="dental">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">الجلدية والتجميل</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">علاج مشاكل البشرة والشعر، جلسات الليزر، والنضارة الطبية بإشراف متخصص.</p>
+                    </div>
+                    <button onclick="bookDepartment('الجلدية والتجميل')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-accent text-brand-primary hover:text-white font-bold text-sm transition-colors">حجز في القسم</button>
+                </div>
+
+                <!-- قسم 6 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="lab">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">المختبر والتحاليل الطبية</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">تحاليل شاملة للفيتامينات، الهرمونات، وفحوصات ما قبل الزواج بنتائج فورية.</p>
+                    </div>
+                    <button onclick="bookDepartment('المختبر والتحاليل الطبية')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-accent text-brand-primary hover:text-white font-bold text-sm transition-colors">حجز في القسم</button>
+                </div>
+
+                <!-- قسم 7 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="lab">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">الأشعة والتشخيص</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">أشعة سينية رقمية وموجات فوق صوتية (سونار) لتشخيص دقيق وسريع.</p>
+                    </div>
+                    <button onclick="bookDepartment('الأشعة والتشخيص')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-accent text-brand-primary hover:text-white font-bold text-sm transition-colors">حجز في القسم</button>
+                </div>
+
+                <!-- قسم 8 -->
+                <div class="dept-card bg-white rounded-2xl p-6 shadow-card border border-red-100 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between" data-category="emergency">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-dark mb-2">قسم الطوارئ والإسعاف</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">جاهزية تامة على مدار 24 ساعة لاستقبال الحالات الطارئة والإسعافات الأولية.</p>
+                    </div>
+                    <a href="tel:920001234" class="text-center w-full py-2.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold text-sm transition-colors">اتصال طارئ الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. نخبة من الأطباء والاستشاريين -->
+    <section id="doctors" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-accent font-bold text-sm">كادرنا الطبي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2 mb-4">نخبة من الأطباء والاستشاريين</h2>
+                <p class="text-slate-600 text-sm sm:text-base">فريق طبي متميز يجمع بين الكفاءة العلمية والخبرة العملية لتقديم أفضل رعاية.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- طبيب 1 -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden group hover:shadow-soft transition-all">
+                    <div class="h-44 bg-gradient-to-br from-brand-primary to-teal-700 relative flex items-center justify-center">
+                        <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold">د.ع</div>
+                        <span class="absolute top-3 left-3 bg-white/90 text-brand-dark text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                            <span class="text-brand-gold">★</span> 4.9
+                        </span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-brand-dark text-lg">د. عبدالله الشمري</h3>
+                        <p class="text-xs font-semibold text-brand-accent mt-1">استشاري طب الأسرة والباطنية</p>
+                        <p class="text-xs text-slate-500 mt-2 mb-4">خبرة +14 سنة في علاج الأمراض المزمنة</p>
+                        <button onclick="bookWithDoctor('طب الأسرة والباطنية', 'د. عبدالله الشمري')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-primary text-brand-primary hover:text-white text-sm font-bold transition-colors">
+                            احجز مع الطبيب
+                        </button>
+                    </div>
+                </div>
+
+                <!-- طبيب 2 -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden group hover:shadow-soft transition-all">
+                    <div class="h-44 bg-gradient-to-br from-brand-accent to-teal-600 relative flex items-center justify-center">
+                        <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold">د.س</div>
+                        <span class="absolute top-3 left-3 bg-white/90 text-brand-dark text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                            <span class="text-brand-gold">★</span> 5.0
+                        </span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-brand-dark text-lg">د. سارة العتيبي</h3>
+                        <p class="text-xs font-semibold text-brand-accent mt-1">أخصائية طب وتجميل الأسنان</p>
+                        <p class="text-xs text-slate-500 mt-2 mb-4">خبرة +9 سنوات في التركيبات والتقويم</p>
+                        <button onclick="bookWithDoctor('طب وجراحة الأسنان', 'د. سارة العتيبي')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-primary text-brand-primary hover:text-white text-sm font-bold transition-colors">
+                            احجز مع الطبيب
+                        </button>
+                    </div>
+                </div>
+
+                <!-- طبيب 3 -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden group hover:shadow-soft transition-all">
+                    <div class="h-44 bg-gradient-to-br from-brand-dark to-brand-primary relative flex items-center justify-center">
+                        <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold">د.ف</div>
+                        <span class="absolute top-3 left-3 bg-white/90 text-brand-dark text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                            <span class="text-brand-gold">★</span> 4.8
+                        </span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-brand-dark text-lg">د. فهد الحربي</h3>
+                        <p class="text-xs font-semibold text-brand-accent mt-1">استشاري طب الأطفال</p>
+                        <p class="text-xs text-slate-500 mt-2 mb-4">خبرة +12 سنة في رعاية حديثي الولادة</p>
+                        <button onclick="bookWithDoctor('طب الأطفال وحديثي الولادة', 'د. فهد الحربي')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-primary text-brand-primary hover:text-white text-sm font-bold transition-colors">
+                            احجز مع الطبيب
+                        </button>
+                    </div>
+                </div>
+
+                <!-- طبيب 4 -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden group hover:shadow-soft transition-all">
+                    <div class="h-44 bg-gradient-to-br from-cyan-700 to-brand-accentHover relative flex items-center justify-center">
+                        <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold">د.ن</div>
+                        <span class="absolute top-3 left-3 bg-white/90 text-brand-dark text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                            <span class="text-brand-gold">★</span> 4.9
+                        </span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-brand-dark text-lg">د. نورة القحطاني</h3>
+                        <p class="text-xs font-semibold text-brand-accent mt-1">أخصائية النساء والولادة</p>
+                        <p class="text-xs text-slate-500 mt-2 mb-4">خبرة +11 سنة في متابعة الحمل</p>
+                        <button onclick="bookWithDoctor('النساء والولادة', 'د. نورة القحطاني')" class="w-full py-2.5 rounded-xl bg-brand-soft hover:bg-brand-primary text-brand-primary hover:text-white text-sm font-bold transition-colors">
+                            احجز مع الطبيب
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. قسم حجز الموعد التفاعلي (Booking Section) -->
+    <section id="booking" class="py-20 bg-brand-primary relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden grid lg:grid-cols-12">
+                <!-- الجانب التعريفي -->
+                <div class="lg:col-span-5 bg-brand-dark p-8 sm:p-10 text-white flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-accent/20 text-teal-200 text-xs font-bold mb-4">حجز سريع ومؤكد</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-4">احجز موعدك الآن بكل سهولة</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                            اختر القسم الطبي والوقت المناسب لك، وسيتواصل معك فريق الاستقبال فوراً لتأكيد الموعد وتزويدك برقم الحجز.
+                        </p>
+                    </div>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-brand-accent">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <span>الاستجابة وتأكيد الحجز خلال 15 دقيقة</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-brand-accent">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <span>إمكانية تعديل أو إلغاء الموعد مجاناً</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- النموذج -->
+                <div class="lg:col-span-7 p-8 sm:p-10">
+                    <form id="booking-form" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم الكامل *</label>
+                                <input type="text" id="book-name" required placeholder="مثال: محمد العبدالله" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:outline-none text-sm transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم الجوال *</label>
+                                <input type="tel" id="book-phone" required placeholder="05XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:outline-none text-sm transition-colors dir-ltr text-right">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">القسم الطبي *</label>
+                                <select id="book-dept" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:outline-none text-sm transition-colors">
+                                    <option value="" disabled selected>اختر القسم الطبي</option>
+                                    <option value="طب الأسرة والباطنية">طب الأسرة والباطنية</option>
+                                    <option value="طب وجراحة الأسنان">طب وجراحة الأسنان</option>
+                                    <option value="طب الأطفال وحديثي الولادة">طب الأطفال وحديثي الولادة</option>
+                                    <option value="النساء والولادة">النساء والولادة</option>
+                                    <option value="الجلدية والتجميل">الجلدية والتجميل</option>
+                                    <option value="المختبر والتحاليل الطبية">المختبر والتحاليل الطبية</option>
+                                    <option value="الأشعة والتشخيص">الأشعة والتشخيص</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الطبيب (اختياري)</label>
+                                <select id="book-doctor" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:outline-none text-sm transition-colors">
+                                    <option value="أول طبيب متاح">أول طبيب متاح</option>
+                                    <option value="د. عبدالله الشمري">د. عبدالله الشمري</option>
+                                    <option value="د. سارة العتيبي">د. سارة العتيبي</option>
+                                    <option value="د. فهد الحربي">د. فهد الحربي</option>
+                                    <option value="د. نورة القحطاني">د. نورة القحطاني</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">التاريخ المفضل *</label>
+                                <input type="date" id="book-date" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-accent focus:bg-white focus:outline-none text-sm transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الفترة المناسبة *</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="period" value="صباحي" checked class="peer sr-only">
+                                        <div class="py-3 text-center rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:border-brand-accent peer-checked:bg-teal-50 peer-checked:text-brand-primary transition-all">صباحي</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="period" value="مسائي" class="peer sr-only">
+                                        <div class="py-3 text-center rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:border-brand-accent peer-checked:bg-teal-50 peer-checked:text-brand-primary transition-all">مسائي</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 mt-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base shadow-lg shadow-teal-500/20 transition-all">
+                            تأكيد طلب الحجز
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. شركاء التأمين الطبي -->
+    <section class="py-12 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-sm font-bold text-slate-500 mb-8">نقبل جميع بطاقات التأمين الطبي المعتمدة من كبرى الشركات</p>
+            <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-8">
+                <span class="px-6 py-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-extrabold text-sm tracking-wide">بوبا العربية</span>
+                <span class="px-6 py-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-extrabold text-sm tracking-wide">التعاونية</span>
+                <span class="px-6 py-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-extrabold text-sm tracking-wide">ميدغلف</span>
+                <span class="px-6 py-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-extrabold text-sm tracking-wide">الراجحي تكافؤ</span>
+                <span class="px-6 py-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-extrabold text-sm tracking-wide">أكسا / جي آي جي</span>
+                <span class="px-6 py-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-extrabold text-sm tracking-wide">بروج للتأمين</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. آراء وتجارب المراجعين -->
+    <section id="testimonials" class="py-20 bg-brand-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-accent font-bold text-sm">ثقة عملائنا</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2 mb-4">ماذا يقول مراجعونا عن مستوصف العميد؟</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100">
+                    <div class="text-brand-gold text-sm mb-3">★★★★★</div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">"ما شاء الله تبارك الله، الاستقبال راقي جداً وما فيه انتظار طويل. دكتور الباطنية عبدالله الشمري ممتاز في تشخيصه وتعامل الطاقم التمريضي جداً لطيف."</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-teal-100 text-brand-primary font-bold flex items-center justify-center text-sm">خ</div>
+                        <div>
+                            <div class="font-bold text-sm text-brand-dark">خالد العتيبي</div>
+                            <div class="text-xs text-slate-400">مراجع عيادة الباطنية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100">
+                    <div class="text-brand-gold text-sm mb-3">★★★★★</div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">"أفضل مستوصف جربته لقسم الأسنان، الدكتورة سارة يدها خفيفة جداً والنظافة والتعقيم على أعلى مستوى. أنصح فيه وبقوة."</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-cyan-100 text-brand-accentHover font-bold flex items-center justify-center text-sm">م</div>
+                        <div>
+                            <div class="font-bold text-sm text-brand-dark">مريم الشمري</div>
+                            <div class="text-xs text-slate-400">مراجعة عيادة الأسنان</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-card border border-slate-100">
+                    <div class="text-brand-gold text-sm mb-3">★★★★★</div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">"سرعة في موافقات التأمين ونتائج المختبر طلعت لي بنفس اليوم. شكراً لإدارة مستوصف العميد الطبي على هذا الاهتمام والاحترافية."</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 font-bold flex items-center justify-center text-sm">س</div>
+                        <div>
+                            <div class="font-bold text-sm text-brand-dark">سلطان العنزي</div>
+                            <div class="text-xs text-slate-400">مراجع قسم المختبر</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. الأسئلة الشائعة (FAQ Accordion) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-accent font-bold text-sm">لديك استفسار؟</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-2">الأسئلة الشائعة</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="accordion-item bg-brand-soft/60 rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-right flex justify-between items-center font-bold text-brand-dark">
+                        <span>ما هي ساعات العمل في مستوصف العميد الطبي؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-brand-accent transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                        العيادات التخصصية تعمل يومياً من السبت إلى الخميس من الساعة 9:00 صباحاً حتى 10:00 مساءً. أما قسم الطوارئ والإسعاف فيعمل على مدار 24 ساعة طوال أيام الأسبوع.
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-brand-soft/60 rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-right flex justify-between items-center font-bold text-brand-dark">
+                        <span>هل يقبل المستوصف التأمين الطبي؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-brand-accent transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                        نعم، نقبل معظم شركات التأمين الطبي المعتمدة مثل بوبا، التعاونية، ميدغلف، الراجحي تكافؤ، أكسا/جي آي جي، وبروج، مع خدمة الموافقة الإلكترونية السريعة.
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-brand-soft/60 rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-right flex justify-between items-center font-bold text-brand-dark">
+                        <span>كم يستغرق ظهور نتائج التحاليل المخبرية؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-brand-accent transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                        معظم التحاليل الروتينية والفحوصات الدورية تظهر نتائجها خلال ساعتين إلى 4 ساعات في نفس اليوم، وتصلكم رسالة نصية فور جاهزيتها.
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-brand-soft/60 rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-right flex justify-between items-center font-bold text-brand-dark">
+                        <span>هل يمكنني تعديل أو إلغاء موعدي بعد الحجز؟</span>
+                        <svg class="accordion-icon w-5 h-5 text-brand-accent transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                        بالتأكيد، يمكنك التواصل معنا عبر الرقم الموحد أو الواتساب قبل موعدك بساعتين على الأقل لتعديل الوقت أو إلغاء الحجز مجاناً.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. تواصل معنا والفوتر (Contact & Footer) -->
+    <footer id="contact" class="bg-brand-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- نبذة -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-brand-accent flex items-center justify-center text-white font-bold text-xl">+</div>
+                        <span class="text-xl font-extrabold">العميد الطبي</span>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        وجهتكم الموثوقة للرعاية الطبية الشاملة، نسعى دائماً لتقديم خدمات صحية متميزة تضع راحتكم وسلامتكم في المقام الأول.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li><a href="#home" class="hover:text-brand-accent transition-colors">الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-brand-accent transition-colors">عن المستوصف</a></li>
+                        <li><a href="#departments" class="hover:text-brand-accent transition-colors">الأقسام الطبية</a></li>
+                        <li><a href="#doctors" class="hover:text-brand-accent transition-colors">فريق الأطباء</a></li>
+                    </ul>
+                </div>
+
+                <!-- معلومات التواصل -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">معلومات التواصل</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>حائل، الطريق الدائري، المملكة العربية السعودية</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <span class="dir-ltr">920001234</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>info@alameedclinic.sa</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ساعات العمل -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">ساعات العمل</h4>
+                    <div class="bg-white/5 rounded-2xl p-4 text-sm space-y-2 border border-white/10">
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">السبت - الخميس</span>
+                            <span class="font-bold">9 ص - 10 م</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">الجمعة</span>
+                            <span class="font-bold">4 م - 10 م</span>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 flex justify-between text-brand-accent font-bold">
+                            <span>قسم الطوارئ</span>
+                            <span>24 ساعة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-slate-400">
+                © 2026 جميع الحقوق محفوظة لـ مستوصف العميد الطبي.
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم -->
+    <a href="https://wa.me/966920001234" target="_blank" aria-label="تواصل عبر واتساب" class="fixed bottom-6 left-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg flex items-center justify-center transition-transform hover:scale-110">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+
+    <!-- رسالة تأكيد الحجز (Custom Modal / Toast بديل لـ alert) -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-dark/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-brand-dark mb-2">تم استلام طلب حجزك بنجاح!</h3>
+            <p class="text-sm text-slate-600 mb-5">سيتواصل معك فريق الاستقبال قريباً لتأكيد الموعد.</p>
+            <div class="bg-brand-soft rounded-2xl p-4 mb-6 border border-teal-100">
+                <span class="block text-xs text-slate-500 mb-1">رقم المرجع الخاص بك</span>
+                <span id="booking-ref" class="text-xl font-extrabold text-brand-primary tracking-wider">AMD-0000</span>
+            </div>
+            <button onclick="closeConfirmation()" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white font-bold transition-colors">
+                حسناً، شكراً لكم
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript للتفاعلية -->
+    <script>
+        // 1. التحكم في قائمة الموبايل
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. التصفية التفاعلية للأقسام الطبية
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const deptCards = document.querySelectorAll('.dept-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // تحديث الزر النشط
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-primary', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                btn.classList.add('bg-brand-primary', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+
+                const filter = btn.getAttribute('data-filter');
+                deptCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. دوال الحجز السريع (تحديد القسم/الطبيب والانتقال للنموذج)
+        function openBookingModal() {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('book-name').focus();
+        }
+
+        function bookDepartment(deptName) {
+            const deptSelect = document.getElementById('book-dept');
+            deptSelect.value = deptName;
+            openBookingModal();
+        }
+
+        function bookWithDoctor(deptName, doctorName) {
+            document.getElementById('book-dept').value = deptName;
+            document.getElementById('book-doctor').value = doctorName;
+            openBookingModal();
+        }
+
+        // تعيين الحد الأدنى لتاريخ الحجز ليكون اليوم
+        const dateInput = document.getElementById('book-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        // 4. معالجة إرسال نموذج الحجز وإظهار نافذة التأكيد
+        const bookingForm = document.getElementById('booking-form');
+        const confirmModal = document.getElementById('confirmation-modal');
+        const refElement = document.getElementById('booking-ref');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const randomRef = 'AMD-' + Math.floor(1000 + Math.random() * 9000);
+            refElement.textContent = randomRef;
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+            bookingForm.reset();
+            dateInput.value = today;
+        });
+
+        function closeConfirmation() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        }
+
+        // 5. الأسئلة الشائعة (Accordion)
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
